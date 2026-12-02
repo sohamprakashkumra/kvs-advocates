@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KVS Advocates &amp; Legal Consultants</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #1B2A4A;
+      --navy-deep: #111B30;
+      --obsidian: #0F1217;
+      --slate: #475569;
+      --slate-muted: #64748B;
+      --charcoal: #1E293B;
+      --silver: #94A3B8;
+      --silver-light: #CBD5E1;
+      --silver-bright: #E2E8F0;
+      --border: #CBD5E1;
+      --font-serif: 'Merriweather', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --gloss-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.11), 0 3px 8px -2px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--charcoal);
+      background-color: #DDE3EC;
+      background-image:
+        linear-gradient(90deg, rgba(148, 163, 184, 0.36) 0%, rgba(226, 232, 240, 0.06) 16%, rgba(248, 250, 252, 0) 50%, rgba(226, 232, 240, 0.06) 84%, rgba(148, 163, 184, 0.36) 100%),
+        linear-gradient(180deg, #CBD3DF 0%, #D9E0EA 30%, #E6EBF2 68%, #F1F5F9 100%);
+      background-attachment: fixed;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      right: 4%;
+      bottom: 8%;
+      width: 500px;
+      height: 500px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%231B2A4A' stroke-opacity='0.05' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M76 212h88M88 202h64M120 34v168' stroke-width='2.2'/%3E%3Ccircle cx='120' cy='28' r='5' stroke-width='2'/%3E%3Cpath d='M48 66c24-10 48-10 72 0 24-10 48-10 72 0' stroke-width='2.2'/%3E%3Ccircle cx='48' cy='66' r='3.5' fill='%231B2A4A' fill-opacity='0.05'/%3E%3Ccircle cx='192' cy='66' r='3.5' fill='%231B2A4A' fill-opacity='0.05'/%3E%3Cpath d='M48 66L26 126M48 66L70 126M48 66v60' stroke-width='1.3'/%3E%3Cpath d='M22 126c6 14 46 14 52 0Z' stroke-width='1.8'/%3E%3Cpath d='M192 66L170 126M192 66L214 126M192 66v60' stroke-width='1.3'/%3E%3Cpath d='M166 126c6 14 46 14 52 0Z' stroke-width='1.8'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-size: contain;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* BCI Disclaimer Modal */
+    .bci-overlay {
+      position: fixed; inset: 0;
+      background: rgba(9, 11, 14, 0.86);
+      backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px; z-index: 1000;
+    }
+    .bci-overlay.hidden { display: none; }
+    .bci-modal {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
+      max-width: 620px; width: 100%;
+      border-top: 4px solid var(--navy);
+      border-radius: 6px; padding: 32px 36px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 #FFFFFF;
+    }
+    .bci-modal h2 { font-family: var(--font-serif); font-size: 1.25rem; color: var(--obsidian); margin-bottom: 14px; }
+    .bci-modal p, .bci-modal ul { font-size: 0.9rem; color: var(--slate); margin-bottom: 12px; }
+    .bci-modal ul { margin-left: 20px; margin-bottom: 20px; }
+    .bci-modal li { margin-bottom: 6px; }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #273B66 0%, #14203B 100%);
+      color: #FFFFFF; border: 1px solid #0F172A; border-radius: 4px;
+      padding: 11px 24px; font-family: var(--font-sans); font-size: 0.9rem; font-weight: 500;
+      cursor: pointer; text-decoration: none; display: inline-block;
+      box-shadow: 0 4px 12px rgba(20, 32, 59, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    .btn-primary:hover { background: linear-gradient(180deg, #30477A 0%, #192849 100%); }
+
+    .btn-map {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 16px; padding: 9px 16px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
+      color: var(--navy); border: 1px solid #CBD5E1; border-radius: 4px;
+      font-family: var(--font-sans); font-size: 0.85rem; font-weight: 600;
+      text-decoration: none; transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06), inset 0 1px 0 #FFFFFF;
+    }
+    .btn-map:hover {
+      border-color: var(--navy);
+      background: linear-gradient(180deg, #F8FAFC 0%, #E2E8F0 100%);
+      color: var(--obsidian);
+    }
+    .btn-map svg { color: var(--navy); flex-shrink: 0; }
+
+    /* Header & Circular Advocate Emblem */
+    header {
+      background: linear-gradient(180deg, #1A1E26 0%, #0E1116 55%, #090B0E 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .nav-container {
+      max-width: 1120px; margin: 0 auto; padding: 16px 24px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 15px; text-decoration: none; cursor: pointer; }
+    .brand-badge {
+      width: 52px; height: 52px;
+      background: transparent;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%; flex-shrink: 0;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.55));
+    }
+    .brand-title { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 700; color: #FFFFFF; letter-spacing: 0.02em; }
+
+    nav { display: flex; gap: 26px; flex-wrap: wrap; }
+    .nav-link {
+      background: none; border: none; font-family: var(--font-sans); font-size: 0.92rem; font-weight: 500;
+      color: rgba(255, 255, 255, 0.78); cursor: pointer; padding: 8px 2px;
+      border-bottom: 2px solid transparent; transition: all 0.2s ease;
+    }
+    .nav-link:hover, .nav-link.active { color: #FFFFFF; border-bottom-color: var(--silver-bright); }
+
+    /* Dark Hero Band */
+    .dark-hero-band {
+      background: radial-gradient(circle at 80% 48%, #222936 0%, #14181F 54%, #0B0E13 100%);
+      color: #FFFFFF; position: relative; overflow: hidden; border-bottom: 1px solid #262D3A;
+      z-index: 1;
+    }
+    .hero-scales-bg {
+      position: absolute; right: 4%; top: 50%; transform: translateY(-50%);
+      width: 420px; height: 420px; pointer-events: none; opacity: 0.13;
+      filter: drop-shadow(0 0 24px rgba(203, 213, 225, 0.2));
+    }
+    .dark-hero-inner { max-width: 1120px; margin: 0 auto; padding: 62px 24px 54px; position: relative; z-index: 2; }
+    .dark-hero-content { max-width: 680px; }
+
+    .silver-diamond-rule { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; }
+    .silver-diamond-rule span.line { width: 34px; height: 1.5px; background: var(--silver); display: block; }
+    .silver-diamond-rule span.diamond { width: 7px; height: 7px; background: var(--silver-light); transform: rotate(45deg); display: block; }
+    .silver-diamond-rule.dark-accent span.line { background: var(--navy); opacity: 0.45; }
+    .silver-diamond-rule.dark-accent span.diamond { background: var(--navy); }
+
+    .dark-hero-content h1 { font-family: var(--font-serif); font-size: 2.35rem; font-weight: 700; color: #FFFFFF; line-height: 1.24; margin-bottom: 16px; }
+    .dark-hero-subtitle { font-size: 1.02rem; color: rgba(255, 255, 255, 0.82); max-width: 580px; margin-bottom: 34px; line-height: 1.7; }
+
+    .hero-meta-bar { display: flex; gap: 32px; flex-wrap: wrap; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+    .hero-meta-item { display: flex; align-items: center; gap: 12px; }
+    .meta-circle-icon {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid rgba(203, 213, 225, 0.45); background: rgba(255, 255, 255, 0.06);
+      display: flex; align-items: center; justify-content: center; color: var(--silver-bright); flex-shrink: 0;
+    }
+    .meta-text small { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.58); }
+    .meta-text span { font-size: 0.9rem; color: #FFFFFF; font-weight: 500; }
+
+    /* Main Layout & Sections */
+    main.container { max-width: 1120px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+    .page-section { display: none; }
+    .page-section.active { display: block; }
+
+    .subpage-hero { padding: 48px 0 36px; border-bottom: 1px solid rgba(148, 163, 184, 0.35); }
+    .hero-eyebrow { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--slate); margin-bottom: 8px; }
+    .subpage-hero h1 { font-family: var(--font-serif); font-size: 2rem; font-weight: 700; color: var(--navy); line-height: 1.25; margin-bottom: 10px; }
+    .subpage-subtitle { font-size: 1.02rem; color: var(--slate); max-width: 720px; }
+
+    .section { padding: 48px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.35); }
+    .section:last-child { border-bottom: none; }
+    .section-heading { font-family: var(--font-serif); font-size: 1.4rem; color: var(--navy); margin-bottom: 22px; padding-bottom: 10px; border-bottom: 1px solid rgba(148, 163, 184, 0.35); }
+
+    .overview-centered { text-align: center; max-width: 820px; margin: 0 auto; }
+    .overview-centered h2 { font-family: var(--font-serif); font-size: 1.65rem; color: var(--obsidian); margin-bottom: 12px; }
+    .overview-centered .silver-diamond-rule { justify-content: center; margin-bottom: 22px; }
+    .overview-centered p { font-size: 0.98rem; color: var(--charcoal); margin-bottom: 14px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+
+    /* Elevated Crisp Cards over Architectural Grey */
+    .card, .practice-item, .contact-box {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.97) 100%);
+      border: 1px solid #CBD5E1; border-radius: 6px; padding: 24px;
+      box-shadow: var(--gloss-shadow);
+    }
+    .card { border-top: 3px solid var(--navy); }
+    .contact-box.office-card {
+      border-top: 3px solid var(--navy);
+      display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+    }
+
+    /* Forum Card Heading with Judicial Tier Icon */
+    .forum-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .forum-icon-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #F1F5F9 0%, #E2E8F0 100%);
+      border: 1px solid #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 #FFFFFF;
+    }
+    .forum-card-header h3 {
+      font-family: var(--font-serif);
+      font-size: 1.04rem;
+      color: var(--navy);
+      margin-bottom: 0;
+      line-height: 1.3;
+    }
+
+    .practice-item h3 { font-family: var(--font-serif); font-size: 1.05rem; color: var(--navy); margin-bottom: 8px; }
+    .card p, .practice-item p { font-size: 0.9rem; color: var(--slate); }
+
+    .office-badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--slate); margin-bottom: 6px;
+    }
+    .office-detail-row { font-size: 0.92rem; color: var(--charcoal); margin-bottom: 9px; }
+    .office-detail-row:last-child { margin-bottom: 0; }
+
+    /* Slidable Advocate Profile Carousel & Uniform Cards */
+    .slider-controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+    .slider-controls-bar.hidden { display: none; }
+    .slider-status {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .slider-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .slider-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: var(--slate);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .slider-pill:hover { border-color: var(--navy); color: var(--navy); }
+    .slider-pill.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+    .slider-arrows {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .slider-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 4px;
+      border: 1px solid #CBD5E1;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
+      color: var(--navy);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .slider-arrow-btn:hover:not(:disabled) {
+      border-color: var(--navy);
+      background: #E2E8F0;
+    }
+    .slider-arrow-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .advocates-carousel {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      gap: 24px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding-bottom: 6px;
+    }
+    .advocates-carousel::-webkit-scrollbar { display: none; }
+
+    .advocate-slide-card {
+      flex: 0 0 100%;
+      width: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.97) 100%);
+      border: 1px solid #CBD5E1;
+      border-top: 3px solid var(--navy);
+      border-radius: 6px;
+      padding: 32px;
+      box-shadow: var(--gloss-shadow);
+    }
+
+    .advocate-profile-block {
+      display: grid; grid-template-columns: 225px 1fr; gap: 36px; align-items: start;
+    }
+    .advocate-block-header { margin-bottom: 18px; }
+    .advocate-block-header h2 { font-family: var(--font-serif); font-size: 1.45rem; color: var(--navy); margin-bottom: 4px; }
+    .advocate-block-header p { font-size: 0.92rem; color: var(--slate); font-weight: 600; }
+
+    /* Uniform Framing for All Advocates */
+    .portrait-card {
+      width: 220px; border-radius: 7px; text-align: center; position: relative;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
+      border: 1.5px solid #CBD5E1; padding: 11px;
+      box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.12), inset 0 1px 0 #FFFFFF;
+    }
+    .portrait-frame {
+      width: 100%; aspect-ratio: 4 / 4.6; border-radius: 4px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; position: relative;
+      background: linear-gradient(180deg, #273B66 0%, #14203B 100%);
+      border: 1px solid #94A3B8;
+    }
+    .portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; display: block; }
+    .portrait-fallback {
+      color: #FFFFFF; font-family: var(--font-serif); font-size: 1.65rem; font-weight: 700;
+      letter-spacing: 0.08em; display: none;
+    }
+    .portrait-caption { margin-top: 10px; font-size: 0.8rem; color: var(--slate); }
+    .portrait-caption strong { display: block; color: var(--navy); font-weight: 600; }
+
+    .credentials-table {
+      width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 0.92rem;
+      background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 6px; overflow: hidden;
+    }
+    .credentials-table td { padding: 12px 16px; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
+    .credentials-table tr:last-child td { border-bottom: none; }
+    .credentials-table td:first-child { width: 205px; font-weight: 600; color: var(--navy); background: #F8FAFC; }
+    .focus-subheading { font-family: var(--font-serif); font-size: 1.1rem; color: var(--navy); margin-bottom: 12px; }
+    .focus-list { margin-left: 20px; font-size: 0.93rem; color: var(--charcoal); }
+    .focus-list li { margin-bottom: 8px; }
+
+    footer {
+      background: linear-gradient(180deg, rgba(226, 232, 240, 0.88) 0%, rgba(203, 213, 225, 0.94) 100%);
+      border-top: 1px solid #CBD5E1; margin-top: 48px; padding: 32px 24px; position: relative; z-index: 1;
+    }
+    .footer-inner { max-width: 1120px; margin: 0 auto; font-size: 0.82rem; color: var(--slate); }
+    .footer-disclaimer { margin-bottom: 14px; line-height: 1.6; }
+    .footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 14px; border-top: 1px solid #94A3B8; color: var(--navy); font-weight: 500; }
+
+    @media (max-width: 860px) {
+      .hero-scales-bg { width: 280px; height: 280px; right: -20px; opacity: 0.1; }
+      .dark-hero-inner { padding: 42px 24px 40px; }
+    }
+    @media (max-width: 768px) {
+      .advocate-profile-block, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .advocate-slide-card { padding: 22px; }
+      .brand-title { font-size: 1.15rem; }
+      .dark-hero-content h1 { font-size: 1.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="bciOverlay" class="bci-overlay" role="dialog" aria-modal="true">
+    <div class="bci-modal">
+      <h2 id="bciModalTitle"></h2>
+      <p id="bciModalIntro"></p>
+      <ul id="bciModalPoints"></ul>
+      <button type="button" class="btn-primary" id="bciAgreeBtn" onclick="acceptDisclaimer()"></button>
+    </div>
+  </div>
+
+  <header>
+    <div class="nav-container">
+      <a class="brand" onclick="showPage('home')">
+        <span class="brand-badge" aria-hidden="true">
+          <!-- Circular Indian Advocate Emblem (Concentric Double Ring + Bow-Knot Neck Band) -->
+          <svg width="50" height="50" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="47" fill="#0A0C10" stroke="#FFFFFF" stroke-width="3.2"/>
+            <circle cx="50" cy="50" r="41" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+            <path d="M50 32.5L34.5 24.5L31.5 39.5L42.5 36.2L33.5 76.5H45.2L50 40.5L54.8 76.5H66.5L57.5 36.2L68.5 39.5L65.5 24.5L50 32.5Z" fill="#FFFFFF"/>
+          </svg>
+        </span>
+        <span class="brand-title" data-bind="practiceName"></span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <button type="button" class="nav-link active" data-page="home" onclick="showPage('home')">Home</button>
+        <button type="button" class="nav-link" data-page="profile" onclick="showPage('profile')">Profile &amp; Credentials</button>
+        <button type="button" class="nav-link" data-page="contact" onclick="showPage('contact')">Contact &amp; Chambers</button>
+      </nav>
+    </div>
+  </header>
+
+  <div id="page-home" class="page-section active">
+    <section class="dark-hero-band">
+      <svg class="hero-scales-bg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g stroke="#CBD5E1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M76 214h88M88 204h64M120 34v170" stroke-width="2.4"/>
+          <circle cx="120" cy="27" r="5.5" stroke-width="2.2"/>
+          <path d="M44 66c26-11 50-11 76 0 26-11 50-11 76 0" stroke-width="2.4"/>
+          <circle cx="44" cy="66" r="4" fill="#CBD5E1"/>
+          <circle cx="196" cy="66" r="4" fill="#CBD5E1"/>
+          <path d="M44 66L20 128M44 66L68 128M44 66v62" stroke-width="1.4"/>
+          <path d="M16 128c7 15 49 15 56 0Z" fill="#CBD5E1" fill-opacity="0.2" stroke-width="2"/>
+          <path d="M196 66L172 128M196 66L220 128M196 66v62" stroke-width="1.4"/>
+          <path d="M168 128c7 15 49 15 56 0Z" fill="#CBD5E1" fill-opacity="0.2" stroke-width="2"/>
+        </g>
+      </svg>
+
+      <div class="dark-hero-inner">
+        <div class="dark-hero-content">
+          <div class="silver-diamond-rule">
+            <span class="line"></span><span class="diamond"></span><span class="line"></span>
+          </div>
+          <h1 data-bind="practiceName"></h1>
+          <p class="dark-hero-subtitle" data-bind="heroSubtitle"></p>
+          <div class="hero-meta-bar">
+            <div class="hero-meta-item">
+              <div class="meta-circle-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="meta-text">
+                <small id="heroJurisdictionLabel"></small>
+                <span id="heroJurisdictionValue"></span>
+              </div>
+            </div>
+            <div class="hero-meta-item">
+              <div class="meta-circle-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </div>
+              <div class="meta-text">
+                <small id="heroEmailLabel"></small>
+                <span id="heroEmailValue"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="container">
+      <section class="section">
+        <div class="overview-centered">
+          <h2 id="overviewHeading"></h2>
+          <div class="silver-diamond-rule dark-accent">
+            <span class="line"></span><span class="diamond"></span><span class="line"></span>
+          </div>
+          <div id="overviewContainer"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-heading" id="forumsHeading"></h2>
+        <div id="forumsContainer" class="grid-3"></div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-heading" id="practiceHeading"></h2>
+        <div id="practiceContainer" class="grid-2"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="page-profile" class="page-section">
+    <main class="container">
+      <section class="subpage-hero">
+        <div class="hero-eyebrow" id="profileEyebrow"></div>
+        <h1 id="profilePageTitle"></h1>
+        <p class="subpage-subtitle" id="profileSubline"></p>
+      </section>
+
+      <section class="section">
+        <div id="sliderControlsBar" class="slider-controls-bar hidden">
+          <div class="slider-status">
+            <span id="sliderCounter">1 / 1</span>
+            <div id="sliderPills" class="slider-pills"></div>
+          </div>
+          <div class="slider-arrows">
+            <button type="button" class="slider-arrow-btn" id="prevAdvBtn" onclick="slideAdvocate(-1)" aria-label="Previous Advocate">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              <span>Previous</span>
+            </button>
+            <button type="button" class="slider-arrow-btn" id="nextAdvBtn" onclick="slideAdvocate(1)" aria-label="Next Advocate">
+              <span>Next</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="advocatesListContainer" class="advocates-carousel"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="page-contact" class="page-section">
+    <main class="container">
+      <section class="subpage-hero">
+        <div class="hero-eyebrow" id="contactEyebrow"></div>
+        <h1 id="contactHeading"></h1>
+        <p class="subpage-subtitle" id="contactSubtitle"></p>
+      </section>
+
+      <section class="section">
+        <div class="grid-2" id="officesGridContainer"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-disclaimer" id="footerDisclaimer"></p>
+      <div class="footer-bottom">
+        <span>&copy; <span id="copyrightYear"></span> <span data-bind="practiceName"></span> &mdash; <span data-bind="advocateName"></span></span>
+        <span data-bind="barEnrollment"></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let activeSlideIdx = 0;
+    let totalSlidesCount = 0;
+
+    function hydrateTokens(str, c) {
+      return String(str || '')
+        .replace(/\{\{practiceName\}\}/g, c.practiceName)
+        .replace(/\{\{advocateName\}\}/g, c.advocateName);
+    }
+
+    function getInitials(name) {
+      return String(name || 'KVS').split(/\s+/).filter(Boolean).slice(0, 3).map(n => n[0].toUpperCase()).join('');
+    }
+
+    function normalizeImagePath(path) {
+      if (!path) return '';
+      return String(path).trim().replace(/^\//, '');
+    }
+
+    function buildDirectionsUrl(office) {
+      const customUrl = String(office.googleMapsUrl || '').trim();
+      if (customUrl) return customUrl;
+      const queryTarget = String(office.address || office.title || '').trim();
+      if (!queryTarget) return '';
+      return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(queryTarget)}`;
+    }
+
+    function getCourtTierIcon(forum) {
+      const level = String(forum.courtLevel || '').toLowerCase();
+      const title = String(forum.title || '').toLowerCase();
+
+      if (level === 'supreme' || title.includes('supreme')) {
+        return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="2" x2="12" y2="5"/>
+          <path d="M7.5 10a4.5 4.5 0 0 1 9 0"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+          <line x1="5" y1="10" x2="5" y2="18"/>
+          <line x1="9" y1="10" x2="9" y2="18"/>
+          <line x1="15" y1="10" x2="15" y2="18"/>
+          <line x1="19" y1="10" x2="19" y2="18"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+          <line x1="2" y1="21" x2="22" y2="21"/>
+        </svg>`;
+      }
+
+      if (level === 'high' || title.includes('high')) {
+        return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 7l3-4 3 4"/>
+          <rect x="9" y="7" width="6" height="12"/>
+          <circle cx="12" cy="10.5" r="1.2"/>
+          <path d="M3 11h6v8H3z"/>
+          <path d="M15 11h6v8h-6z"/>
+          <line x1="2" y1="19" x2="22" y2="19"/>
+          <line x1="2" y1="21.5" x2="22" y2="21.5"/>
+        </svg>`;
+      }
+
+      return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="12 3 3 9 21 9"/>
+        <line x1="6" y1="9" x2="6" y2="18"/>
+        <line x1="12" y1="9" x2="12" y2="18"/>
+        <line x1="18" y1="9" x2="18" y2="18"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+        <line x1="2" y1="21" x2="22" y2="21"/>
+      </svg>`;
+    }
+
+    function updateCarouselUI() {
+      const counterEl = document.getElementById('sliderCounter');
+      const prevBtn = document.getElementById('prevAdvBtn');
+      const nextBtn = document.getElementById('nextAdvBtn');
+      const pills = document.querySelectorAll('.slider-pill');
+
+      if (counterEl) {
+        counterEl.textContent = `${activeSlideIdx + 1} / ${totalSlidesCount}`;
+      }
+      if (prevBtn) prevBtn.disabled = activeSlideIdx <= 0;
+      if (nextBtn) nextBtn.disabled = activeSlideIdx >= totalSlidesCount - 1;
+
+      pills.forEach((pill, idx) => {
+        pill.classList.toggle('active', idx === activeSlideIdx);
+      });
+    }
+
+    function goToAdvocateSlide(idx) {
+      const container = document.getElementById('advocatesListContainer');
+      const slides = container.querySelectorAll('.advocate-slide-card');
+      if (!slides.length) return;
+      const clamped = Math.max(0, Math.min(idx, slides.length - 1));
+      activeSlideIdx = clamped;
+      container.scrollTo({ left: slides[clamped].offsetLeft, behavior: 'smooth' });
+      updateCarouselUI();
+    }
+
+    function slideAdvocate(delta) {
+      goToAdvocateSlide(activeSlideIdx + delta);
+    }
+
+    function renderSite(c) {
+      document.title = `${c.practiceName} | ${c.advocateName} — ${c.designation}`;
+
+      document.querySelectorAll('[data-bind]').forEach(el => {
+        const key = el.getAttribute('data-bind');
+        if (c[key]) el.textContent = c[key];
+      });
+
+      document.getElementById('bciModalTitle').textContent = c.bciCompliance.modalTitle;
+      document.getElementById('bciModalIntro').innerHTML = hydrateTokens(c.bciCompliance.modalIntro, c);
+      document.getElementById('bciModalPoints').innerHTML = c.bciCompliance.modalPoints
+        .map(pt => `<li>${hydrateTokens(pt, c)}</li>`).join('');
+      document.getElementById('bciAgreeBtn').textContent = c.bciCompliance.agreeButtonText;
+      document.getElementById('footerDisclaimer').innerHTML = hydrateTokens(c.bciCompliance.footerDisclaimer, c);
+      document.getElementById('copyrightYear').textContent = c.bciCompliance.copyrightYear;
+
+      document.getElementById('heroJurisdictionLabel').textContent = c.officeDetails.jurisdictionLabel;
+      document.getElementById('heroJurisdictionValue').textContent = c.officeDetails.jurisdiction;
+      document.getElementById('heroEmailLabel').textContent = c.officeDetails.emailLabel;
+      document.getElementById('heroEmailValue').textContent = c.officeDetails.email;
+
+      document.getElementById('overviewHeading').textContent = c.overviewHeading;
+      document.getElementById('overviewContainer').innerHTML = c.overviewParagraphs.map(p => `<p>${p}</p>`).join('');
+      document.getElementById('forumsHeading').textContent = c.forumsHeading;
+      document.getElementById('forumsContainer').innerHTML = c.forums.map(f => `
+        <div class="card">
+          <div class="forum-card-header">
+            <span class="forum-icon-badge">${getCourtTierIcon(f)}</span>
+            <h3>${f.title}</h3>
+          </div>
+          <p>${f.description}</p>
+        </div>
+      `).join('');
+      document.getElementById('practiceHeading').textContent = c.practiceHeading;
+      document.getElementById('practiceContainer').innerHTML = c.practiceAreas.map(a => `<div class="practice-item"><h3>${a.title}</h3><p>${a.description}</p></div>`).join('');
+
+      document.getElementById('profileEyebrow').textContent = c.profilePage.eyebrow;
+      document.getElementById('profilePageTitle').textContent = c.profilePage.heading;
+      document.getElementById('profileSubline').textContent = c.profilePage.subline;
+
+      const profiles = Array.isArray(c.profilePage.profiles) ? c.profilePage.profiles : [];
+      totalSlidesCount = profiles.length;
+      activeSlideIdx = 0;
+
+      const controlsBar = document.getElementById('sliderControlsBar');
+      const pillsContainer = document.getElementById('sliderPills');
+
+      if (profiles.length > 1) {
+        controlsBar.classList.remove('hidden');
+        pillsContainer.innerHTML = profiles.map((adv, idx) => `
+          <button type="button" class="slider-pill ${idx === 0 ? 'active' : ''}" onclick="goToAdvocateSlide(${idx})">${adv.name}</button>
+        `).join('');
+      } else {
+        controlsBar.classList.add('hidden');
+        pillsContainer.innerHTML = '';
+      }
+
+      const listContainer = document.getElementById('advocatesListContainer');
+      listContainer.innerHTML = profiles.map(adv => {
+        const imgSrc = normalizeImagePath(adv.portraitFile);
+        const hasImg = Boolean(imgSrc);
+
+        return `
+          <article class="advocate-slide-card">
+            <div class="advocate-profile-block">
+              <aside class="portrait-card">
+                <div class="portrait-frame">
+                  ${hasImg ? `<img src="${imgSrc}" alt="${adv.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />` : ''}
+                  <span class="portrait-fallback" style="${hasImg ? '' : 'display:block;'}">${getInitials(adv.name)}</span>
+                </div>
+                <div class="portrait-caption">
+                  <strong>${adv.name}</strong>
+                  <span>${adv.barEnrollment}</span>
+                </div>
+              </aside>
+
+              <div>
+                <div class="advocate-block-header">
+                  <h2>${adv.name}</h2>
+                  <p>${adv.designation}</p>
+                </div>
+                <table class="credentials-table">
+                  <tbody>
+                    ${adv.credentials.map(row => `<tr><td>${row.label}</td><td>${row.value}</td></tr>`).join('')}
+                  </tbody>
+                </table>
+                <h3 class="focus-subheading">${c.profilePage.focusHeading}</h3>
+                <ul class="focus-list">
+                  ${adv.litigationFocus.map(item => `<li><strong>${item.heading}</strong> ${item.text}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      listContainer.scrollLeft = 0;
+      updateCarouselUI();
+
+      listContainer.onscroll = () => {
+        const slides = listContainer.querySelectorAll('.advocate-slide-card');
+        if (slides.length <= 1) return;
+        const slideWidth = slides[0].offsetWidth + 24;
+        const current = Math.round(listContainer.scrollLeft / slideWidth);
+        if (current !== activeSlideIdx && current >= 0 && current < slides.length) {
+          activeSlideIdx = current;
+          updateCarouselUI();
+        }
+      };
+
+      document.getElementById('contactEyebrow').textContent = c.officeDetails.eyebrow;
+      document.getElementById('contactHeading').textContent = c.officeDetails.heading;
+      document.getElementById('contactSubtitle').textContent = c.officeDetails.subtitle;
+
+      const officesList = Array.isArray(c.officeDetails.offices) ? c.officeDetails.offices : [];
+      const dirLabel = c.officeDetails.directionsButtonText || 'Get Directions on Google Maps';
+
+      document.getElementById('officesGridContainer').innerHTML = officesList.map(office => {
+        const mapsUrl = buildDirectionsUrl(office);
+        return `
+          <div class="contact-box office-card">
+            <div>
+              ${office.officeType ? `<div class="office-badge">${office.officeType}</div>` : ''}
+              <h3 style="font-family: var(--font-serif); color: var(--navy); margin-bottom: 14px;">${office.title}</h3>
+              ${office.address ? `<p class="office-detail-row"><strong>${c.officeDetails.addressLabel || 'Address'}:</strong> ${office.address}</p>` : ''}
+              ${office.jurisdiction ? `<p class="office-detail-row"><strong>${c.officeDetails.jurisdictionLabel}:</strong> ${office.jurisdiction}</p>` : ''}
+              ${office.hours ? `<p class="office-detail-row"><strong>${c.officeDetails.hoursLabel}:</strong> ${office.hours}</p>` : ''}
+              ${office.phone ? `<p class="office-detail-row"><strong>${c.officeDetails.phoneLabel || 'Telephone'}:</strong> ${office.phone}</p>` : ''}
+              ${office.email ? `<p class="office-detail-row"><strong>${c.officeDetails.emailLabel}:</strong> ${office.email}</p>` : ''}
+            </div>
+            ${mapsUrl ? `
+              <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-map">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                <span>${dirLabel}</span>
+              </a>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function acceptDisclaimer() {
+      document.getElementById('bciOverlay').classList.add('hidden');
+      try { sessionStorage.setItem('kvs_bci_accepted', 'true'); } catch (e) {}
+    }
+
+    async function init() {
+      try {
+        if (sessionStorage.getItem('kvs_bci_accepted') === 'true') {
+          document.getElementById('bciOverlay').classList.add('hidden');
+        }
+      } catch (e) {}
+
+      try {
+        const res = await fetch('content.json?v=' + Date.now());
+        const data = await res.json();
+        renderSite(data);
+      } catch (err) {
+        console.error('Could not load content.json:', err);
+      }
+    }
+
+    init();
+
+    function showPage(pageId) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-page') === pageId);
+      });
+      const target = document.getElementById('page-' + pageId);
+      if (target) {
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+  </script>
+</body>
+</html>
