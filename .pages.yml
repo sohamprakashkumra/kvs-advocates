@@ -1,0 +1,266 @@
+media:
+  input: images
+  output: /images
+
+content:
+  - name: site_content
+    label: Website Content, Profiles & Compliance
+    type: file
+    path: content.json
+    format: json
+    fields:
+      - name: practiceName
+        label: Practice Name
+        type: string
+        required: true
+      - name: advocateName
+        label: Lead Advocate Name
+        type: string
+        required: true
+      - name: designation
+        label: Primary Designation
+        type: string
+        default: Advocate
+        required: true
+      - name: barEnrollment
+        label: Bar Council Enrollment
+        type: string
+        required: true
+      - name: heroSubtitle
+        label: Homepage Hero Subtitle
+        type: text
+        required: true
+
+      - name: bciCompliance
+        label: Bar Council of India Rule 36 Compliance & Footer
+        type: object
+        fields:
+          - name: modalTitle
+            label: Disclaimer Popup Heading
+            type: string
+            required: true
+          - name: modalIntro
+            label: Disclaimer Popup Intro Paragraph
+            type: text
+            required: true
+          - name: modalPoints
+            label: Disclaimer Bullet Points
+            type: string
+            list: true
+          - name: agreeButtonText
+            label: Disclaimer Confirmation Button Text
+            type: string
+            required: true
+          - name: footerDisclaimer
+            label: Footer Compliance Notice
+            type: text
+            required: true
+          - name: copyrightYear
+            label: Footer Copyright Year
+            type: string
+            required: true
+
+      - name: overviewHeading
+        label: Overview Section Heading
+        type: string
+        required: true
+      - name: overviewParagraphs
+        label: Overview Paragraphs
+        type: text
+        list: true
+      - name: forumsHeading
+        label: Courts & Forums Heading
+        type: string
+        required: true
+      - name: forums
+        label: Courts & Forums Cards
+        type: object
+        list: true
+        fields:
+          - name: courtLevel
+            label: Court Emblem Tier
+            type: select
+            default: district
+            options:
+              values:
+                - value: district
+                  label: District & Sessions Court Icon
+                - value: high
+                  label: High Court Icon
+                - value: supreme
+                  label: Supreme Court Icon
+          - name: title
+            label: Forum Name
+            type: string
+            required: true
+          - name: description
+            label: Forum Practice Description
+            type: text
+            required: true
+      - name: practiceHeading
+        label: Core Practice Areas Heading
+        type: string
+        required: true
+      - name: practiceAreas
+        label: Core Practice Areas
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Practice Area Title
+            type: string
+            required: true
+          - name: description
+            label: Practice Area Description
+            type: text
+            required: true
+
+      - name: profilePage
+        label: Profile & Credentials (Slidable Advocate Cards)
+        type: object
+        fields:
+          - name: eyebrow
+            label: Page Eyebrow Label
+            type: string
+            required: true
+          - name: heading
+            label: Page Heading
+            type: string
+            required: true
+          - name: subline
+            label: Page Subtitle
+            type: string
+            required: true
+          - name: focusHeading
+            label: Litigation Focus Subheading
+            type: string
+            required: true
+          - name: profiles
+            label: Advocates List (Slides Automatically When Multiple Added)
+            type: object
+            list: true
+            fields:
+              - name: name
+                label: Advocate Full Name
+                type: string
+                required: true
+              - name: designation
+                label: Designation
+                type: string
+                default: Advocate
+                required: true
+              - name: barEnrollment
+                label: Bar Council Enrollment
+                type: string
+                required: true
+              - name: portraitFile
+                label: Advocate Portrait Photo
+                type: image
+                description: Upload portrait photo (4:5 vertical framing works best).
+              - name: credentials
+                label: Credentials Table Rows
+                type: object
+                list: true
+                fields:
+                  - name: label
+                    label: Row Label
+                    type: string
+                    required: true
+                  - name: value
+                    label: Row Value
+                    type: string
+                    required: true
+              - name: litigationFocus
+                label: Areas of Litigation Focus
+                type: object
+                list: true
+                fields:
+                  - name: heading
+                    label: Focus Area Bold Heading
+                    type: string
+                    required: true
+                  - name: text
+                    label: Focus Area Description
+                    type: text
+                    required: true
+
+      - name: officeDetails
+        label: Contact & Chambers Details
+        type: object
+        fields:
+          - name: eyebrow
+            label: Page Eyebrow Label
+            type: string
+            required: true
+          - name: heading
+            label: Page Heading
+            type: string
+            required: true
+          - name: subtitle
+            label: Page Subtitle
+            type: string
+            required: true
+          - name: jurisdictionLabel
+            label: Jurisdiction Label
+            type: string
+            required: true
+          - name: jurisdiction
+            label: Primary Jurisdictions (Hero Bar)
+            type: string
+            required: true
+          - name: addressLabel
+            label: Address Label
+            type: string
+            required: true
+          - name: hoursLabel
+            label: Office Hours Label
+            type: string
+            required: true
+          - name: phoneLabel
+            label: Telephone Label
+            type: string
+            required: true
+          - name: emailLabel
+            label: Email Label
+            type: string
+            required: true
+          - name: email
+            label: Official Email (Hero Bar)
+            type: string
+            required: true
+          - name: directionsButtonText
+            label: Google Maps Button Text
+            type: string
+            default: Get Directions on Google Maps
+          - name: offices
+            label: Office & Chamber Locations
+            type: object
+            list: true
+            fields:
+              - name: officeType
+                label: Office Label (e.g. Primary Chambers, Branch Office)
+                type: string
+              - name: title
+                label: Office Title
+                type: string
+                required: true
+              - name: address
+                label: Complete Street / Chamber Address
+                type: text
+                required: true
+              - name: jurisdiction
+                label: Courts Covered from This Office
+                type: string
+              - name: hours
+                label: Consultation Hours
+                type: string
+              - name: phone
+                label: Telephone Number (Optional)
+                type: string
+              - name: email
+                label: Office Email
+                type: string
+              - name: googleMapsUrl
+                label: Custom Google Maps Share Link (Optional)
+                type: string
+                description: Leave blank to auto-generate directions from the address above, or paste a Google Maps share link.
