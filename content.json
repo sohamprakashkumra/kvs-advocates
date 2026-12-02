@@ -55,7 +55,7 @@
     },
     {
       "title": "Appellate & Writ Practice",
-      "description": ", statutory appeals, revisions,"
+      "description": "statutory appeals, revisions,"
     }
   ],
   "profilePage": {
@@ -68,10 +68,11 @@
         "name": "Kumra Vittalasai Sohamprakash",
         "designation": "Advocate",
         "barEnrollment": "Bar Council of Delhi",
+        "portraitFile": "/images/IMG_20250721_172147_947.webp",
         "credentials": [
           {
             "label": "Practice Name",
-            "value": "KVS Advocates & Legal Consultants"
+            "value": "Kumra vittalasai sohamprakash"
           },
           {
             "label": "Designation",
@@ -79,15 +80,15 @@
           },
           {
             "label": "Bar Enrollment",
-            "value": "Bar Council of Delhi"
+            "value": "Bar Council of Telangana"
           },
           {
             "label": "Primary Jurisdictions",
-            "value": "District Courts (New Delhi), High Court of Delhi, Supreme Court of India, and matters connected to Telangana"
+            "value": "District Courts of Delhi NCR, High Court of Delhi"
           },
           {
-            "label": "Languages",
-            "value": "English, Hindi, Telugu"
+            "label": "Qualifications ",
+            "value": "LL.B Honours(3-YDC), B.A"
           }
         ],
         "litigationFocus": [
